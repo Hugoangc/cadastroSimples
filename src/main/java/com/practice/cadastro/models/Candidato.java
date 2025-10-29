@@ -1,0 +1,66 @@
+package com.practice.cadastro.models;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.NotEmpty;
+
+@Entity
+public class Candidato {
+
+  @Id
+  @GeneratedValue
+  private long id;
+  @Column(unique = true)
+  private String rg;
+  @NotEmpty
+  private String name;
+  @NotEmpty
+  private String email;
+
+  @ManyToOne
+  private Vaga vaga;
+
+  public String getRg() {
+    return rg;
+  }
+
+  public void setRg(String rg) {
+    this.rg = rg;
+  }
+
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public String getEmail() {
+    return email;
+  }
+
+  public void setEmail(String email) {
+    this.email = email;
+  }
+
+  public Vaga getVaga() {
+    return vaga;
+  }
+
+  public void setVaga(Vaga vaga) {
+    this.vaga = vaga;
+  }
+
+  public long getId() {
+    return id;
+  }
+
+  public void setId(long id) {
+    this.id = id;
+  }
+
+}
